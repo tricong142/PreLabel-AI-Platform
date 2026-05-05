@@ -1,4 +1,4 @@
-# 🎨 PHÁC THẢO GIAO DIỆN WORKSPACE (UI/UX Wireframe)
+#  PHÁC THẢO GIAO DIỆN WORKSPACE (UI/UX Wireframe)
 
 ## 1. Tổng Quan Các Trang Chính
 

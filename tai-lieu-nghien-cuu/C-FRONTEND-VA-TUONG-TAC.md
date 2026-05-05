@@ -387,42 +387,6 @@ client.activate()
               └─────────────────┘
 ```
 
-### 4.2. Ví Dụ Pinia Store
-
-```typescript
-// stores/useAnnotationStore.ts
-import { defineStore } from 'pinia'
-
-export const useAnnotationStore = defineStore('annotation', {
-  state: () => ({
-    images: [],           // Danh sách ảnh
-    currentImageIndex: 0, // Ảnh đang xem
-    annotations: [],      // Annotations của ảnh hiện tại
-    selectedLabel: null,  // Label đang chọn
-    isDirty: false,       // Có thay đổi chưa lưu?
-  }),
-
-  getters: {
-    currentImage: (state) => state.images[state.currentImageIndex],
-    annotationCount: (state) => state.annotations.length,
-  },
-
-  actions: {
-    async loadImages(projectId) {
-      const { fetchAnnotationImages } = useAnnotation()
-      const result = await fetchAnnotationImages(projectId)
-      if (result.success) this.images = result.data
-    },
-
-    addAnnotation(bbox) {
-      this.annotations.push(bbox)
-      this.isDirty = true
-    },
-  }
-})
-```
-
----
 
 > 📌 **Tài liệu tham khảo:**
 > - [Vue.js 3 Documentation](https://vuejs.org/)
