@@ -14,13 +14,13 @@
 │                        HỆ THỐNG PRE-LABEL AI                          │
 │                                                                        │
 │  ┌──────────────┐    ┌──────────────────┐    ┌───────────────────┐    │
-│  │  🎨 Frontend │    │  ☕ Spring Boot  │    │  🐍 AI Service   │    │
+│  │  Frontend │    │   Spring Boot      │       AI Service   │    │
 │  │  (Nuxt.js)   │◄──►│  (Core Backend)  │◄──►│  (FastAPI+YOLO)  │    │
 │  │  Port: 3000  │    │  Port: 8080      │    │  Port: 8000      │    │
 │  └──────────────┘    └────────┬─────────┘    └───────────────────┘    │
 │                               │                                        │
 │                    ┌──────────┴──────────┐                             │
-│                    │  🐘 PostgreSQL 17  │     ☁️ AWS S3              │
+│                    │   PostgreSQL 17    │     AWS S3              │
 │                    │  Port: 5432        │     (Lưu trữ ảnh)          │
 │                    └────────────────────┘                             │
 │                                                                        │
@@ -107,40 +107,3 @@
                             └───────────────────┘
 ```
 
----
-
-## 📊 Cấu Trúc Dự Án Tham Khảo
-
-```
-the-final/
-├── 📄 docker-compose.yml          ← Điều phối toàn bộ services
-├── 📄 .env                        ← Biến môi trường (BÍ MẬT)
-├── 🐍 the-final-ai/              ← AI Service (Python/FastAPI)
-│   ├── Dockerfile
-│   ├── main.py                    ← Endpoint /predict-batch
-│   ├── requirements.txt
-│   └── yolov8n.pt                 ← Model YOLOv8 Nano (~6MB)
-├── ☕ the-final-be/               ← Core Backend (Java/Spring Boot)
-│   ├── Dockerfile
-│   ├── pom.xml                    ← Dependencies (Maven)
-│   └── src/main/java/com/huce/thefinal/
-│       ├── controller/            ← 15 REST Controllers
-│       ├── entity/                ← 18 JPA Entities
-│       ├── service/               ← 18 Service interfaces
-│       ├── dto/                   ← Data Transfer Objects
-│       ├── repository/            ← JPA Repositories
-│       ├── config/                ← Security, CORS, WebSocket
-│       └── enums/                 ← AnnotationStatus, ImageStatus...
-└── 🎨 the-final-fe/              ← Frontend (Nuxt.js 3)
-    ├── Dockerfile
-    ├── nuxt.config.ts
-    ├── pages/                     ← 11 pages (annotate, dashboard...)
-    ├── components/                ← UI components (shadcn-vue)
-    ├── composables/               ← 18 Vue composables
-    ├── stores/                    ← Pinia state management
-    └── types/                     ← TypeScript type definitions
-```
-
----
-
-> 💡 **Ghi chú**: Mỗi phần tài liệu được thiết kế để đọc độc lập. Bạn có thể bắt đầu từ bất kỳ phần nào tùy theo nhu cầu nghiên cứu.
