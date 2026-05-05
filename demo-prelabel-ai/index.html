@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pre-Label AI - Dashboard</title>
+  <meta name="description" content="Nền tảng cộng tác gán nhãn dữ liệu hình ảnh tích hợp AI">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ========== SIDEBAR ========== -->
+<aside class="sidebar">
+  <div class="sidebar-logo">
+    <div class="logo-icon">🏷️</div>
+    <div>
+      <h1>Pre-Label AI</h1>
+      <span>v2.0 NCKH 2026</span>
+    </div>
+  </div>
+  <nav class="sidebar-nav">
+    <div class="nav-section">
+      <div class="nav-section-title">Main</div>
+      <div class="nav-item active" onclick="location.href='index.html'">📊 Dashboard</div>
+      <div class="nav-item" onclick="location.href='workspace.html'">🏷️ Annotation <span class="badge">5</span></div>
+    </div>
+    <div class="nav-section">
+      <div class="nav-section-title">Manage</div>
+      <div class="nav-item">📁 Projects</div>
+      <div class="nav-item">👥 Teams</div>
+      <div class="nav-item">🏷️ Labels</div>
+      <div class="nav-item">📦 Datasets</div>
+    </div>
+    <div class="nav-section">
+      <div class="nav-section-title">AI</div>
+      <div class="nav-item">🤖 Auto Label</div>
+      <div class="nav-item">📈 Model Stats</div>
+    </div>
+    <div class="nav-section">
+      <div class="nav-section-title">System</div>
+      <div class="nav-item">⚙️ Settings</div>
+      <div class="nav-item">📋 Activity Log</div>
+    </div>
+  </nav>
+</aside>
+
+<!-- ========== MAIN CONTENT ========== -->
+<main class="main-content">
+  <!-- Topbar -->
+  <header class="topbar">
+    <div class="topbar-title">📊 Dashboard</div>
+    <div class="topbar-actions">
+      <button class="notification-btn" title="Notifications">🔔<span class="dot"></span></button>
+      <div class="user-avatar" title="Hoạt - Admin">H</div>
+    </div>
+  </header>
+
+  <!-- Page Content -->
+  <div class="page-content">
+
+    <!-- Stats -->
+    <div class="stats-grid fade-in">
+      <div class="stat-card">
+        <div class="stat-icon" style="background:rgba(108,99,255,0.15);color:var(--accent)">📸</div>
+        <div class="stat-value" id="totalImages">0</div>
+        <div class="stat-label">Tổng số ảnh</div>
+        <div class="stat-change up">↑ +120 tuần này</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon" style="background:rgba(0,212,170,0.15);color:var(--success)">✅</div>
+        <div class="stat-value" id="labeledImages">0</div>
+        <div class="stat-label">Đã gán nhãn</div>
+        <div class="stat-change up">↑ 71% hoàn thành</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon" style="background:rgba(255,217,61,0.15);color:var(--warning)">🤖</div>
+        <div class="stat-value" id="aiLabeled">0</div>
+        <div class="stat-label">AI đã gán</div>
+        <div class="stat-change up">↑ YOLOv8 conf>0.5</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon" style="background:rgba(255,107,107,0.15);color:var(--danger)">⏳</div>
+        <div class="stat-value" id="pendingReview">0</div>
+        <div class="stat-label">Chờ review</div>
+        <div class="stat-change up">↑ Cần xử lý</div>
+      </div>
+    </div>
+
+    <!-- Charts + Activity -->
+    <div class="grid-2 fade-in-delay">
+      <!-- Progress Chart -->
+      <div class="card">
+        <div class="card-header">
+          <h3>📈 Tiến Độ Gán Nhãn</h3>
+          <span style="font-size:12px;color:var(--text-muted)">Tháng 5/2026</span>
+        </div>
+        <div class="card-body">
+          <canvas id="progressChart" width="500" height="220"></canvas>
+        </div>
+      </div>
+
+      <!-- Activity Log -->
+      <div class="card">
+        <div class="card-header">
+          <h3>🕐 Hoạt Động Gần Đây</h3>
+          <button class="btn btn-outline btn-sm">Xem tất cả</button>
+        </div>
+        <div class="card-body" id="activityLog"></div>
+      </div>
+    </div>
+
+    <!-- Projects -->
+    <div class="card fade-in-delay" style="margin-top:0">
+      <div class="card-header">
+        <h3>📁 Dự Án</h3>
+        <button class="btn btn-primary btn-sm">+ Tạo Project</button>
+      </div>
+      <div class="card-body">
+        <div class="projects-grid" id="projectsGrid"></div>
+      </div>
+    </div>
+
+  </div>
+</main>
+
+<div class="toast-container" id="toastContainer"></div>
+
+<script src="app.js"></script>
+</body>
+</html>

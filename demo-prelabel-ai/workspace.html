@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pre-Label AI - Annotation Workspace</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- SIDEBAR -->
+<aside class="sidebar">
+  <div class="sidebar-logo">
+    <div class="logo-icon">🏷️</div>
+    <div><h1>Pre-Label AI</h1><span>v2.0 NCKH 2026</span></div>
+  </div>
+  <nav class="sidebar-nav">
+    <div class="nav-section">
+      <div class="nav-section-title">Main</div>
+      <div class="nav-item" onclick="location.href='index.html'">📊 Dashboard</div>
+      <div class="nav-item active">🏷️ Annotation</div>
+    </div>
+    <div class="nav-section">
+      <div class="nav-section-title">Manage</div>
+      <div class="nav-item">📁 Projects</div>
+      <div class="nav-item">👥 Teams</div>
+    </div>
+  </nav>
+</aside>
+
+<!-- MAIN -->
+<main class="main-content">
+  <header class="topbar">
+    <div class="topbar-title">
+      <span style="cursor:pointer" onclick="location.href='index.html'">←</span>
+      🏷️ Workspace — <span style="color:var(--accent)">Biển Báo Giao Thông</span>
+    </div>
+    <div class="topbar-actions">
+      <button class="btn btn-primary btn-sm" onclick="runAutoLabel()">🤖 Auto Label</button>
+      <button class="btn btn-success btn-sm" onclick="saveAll()">💾 Save</button>
+      <div class="user-avatar">H</div>
+    </div>
+  </header>
+
+  <div class="workspace">
+    <!-- LEFT: Image List -->
+    <div class="ws-image-list">
+      <div class="ws-image-list-header">📸 Ảnh (Batch 1) <span id="imgCount" style="float:right;color:var(--text-muted)"></span></div>
+      <div class="ws-image-list-body" id="imageListBody"></div>
+    </div>
+
+    <!-- CENTER: Canvas + Toolbar -->
+    <div class="ws-canvas-area">
+      <div class="ws-toolbar">
+        <button class="tool-btn active" id="toolSelect" onclick="setTool('select')" title="Select (V)">🖱️</button>
+        <button class="tool-btn" id="toolBbox" onclick="setTool('bbox')" title="Bbox (B)">⬜</button>
+        <button class="tool-btn" id="toolPolygon" onclick="setTool('polygon')" title="Polygon (P)">⬡</button>
+        <div class="tool-separator"></div>
+        <button class="tool-btn" onclick="undoAction()" title="Undo (Ctrl+Z)">↩️</button>
+        <button class="tool-btn" onclick="deleteSelected()" title="Delete (Del)">🗑️</button>
+        <div class="tool-separator"></div>
+        <button class="tool-btn" onclick="zoomIn()" title="Zoom In (+)">🔍+</button>
+        <button class="tool-btn" onclick="zoomOut()" title="Zoom Out (-)">🔍-</button>
+        <button class="tool-btn" onclick="zoomFit()" title="Fit">📐</button>
+        <div class="tool-separator"></div>
+        <span style="font-size:11px;color:var(--text-muted);margin-left:8px" id="zoomLevel">100%</span>
+        <span style="font-size:11px;color:var(--text-muted);margin-left:16px" id="cursorPos">x:0 y:0</span>
+        <span style="flex:1"></span>
+        <span id="imageStatus" class="status-badge unlabeled" style="margin-right:8px">UNLABELED</span>
+        <span style="font-size:11px;color:var(--text-muted)" id="imgIndex">1 / 8</span>
+      </div>
+      <div class="ws-canvas-container" id="canvasContainer">
+        <canvas id="annotCanvas" width="800" height="600"></canvas>
+      </div>
+    </div>
+
+    <!-- RIGHT: Panel -->
+    <div class="ws-panel">
+      <div class="ws-panel-section">
+        <h4>🏷️ Labels</h4>
+        <div id="labelChips"></div>
+      </div>
+      <div class="ws-panel-section" style="flex:1;overflow-y:auto">
+        <h4>📋 Annotations <span id="annCount" style="float:right;color:var(--text-muted);font-size:11px"></span></h4>
+        <div id="annotationList"></div>
+      </div>
+      <div class="ws-panel-section">
+        <h4>ℹ️ Image Info</h4>
+        <div id="imageInfo" style="font-size:11px;color:var(--text-secondary);line-height:1.8"></div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<div class="toast-container" id="toastContainer"></div>
+
+<script src="workspace.js"></script>
+</body>
+</html>
